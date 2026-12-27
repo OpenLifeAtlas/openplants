@@ -1,0 +1,74 @@
+[
+  {
+    "file": "haeckel_muscinae.jpg",
+    "commons_title": "File:Haeckel Muscinae.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File:Haeckel_Muscinae.jpg",
+    "license": "Public domain",
+    "artist": "Ernst Haeckel",
+    "date": "1904",
+    "subject": "Bryophytes (mosses)"
+  },
+  {
+    "file": "haeckel_hepaticae.jpg",
+    "commons_title": "File:Haeckel Hepaticae.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File:Assortment_of_Hepaticae_from_Kunstformen_der_Natur_(1904),_plate_82.jpg",
+    "license": "Public domain",
+    "artist": "Ernst Haeckel",
+    "date": "1904",
+    "subject": "Bryophytes (liverworts)"
+  },
+  {
+    "file": "haeckel_filicinae.jpg",
+    "commons_title": "File:Haeckel Filicinae.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae.jpg",
+    "license": "Public domain",
+    "artist": "Ernst Haeckel",
+    "date": "1904",
+    "subject": "Ferns (Polypodiopsida)"
+  },
+  {
+    "file": "haeckel_coniferae.jpg",
+    "commons_title": "File:Haeckel Coniferae.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File:Haeckel_Coniferae.jpg",
+    "license": "Public domain",
+    "artist": "Ernst Haeckel",
+    "date": "1904",
+    "subject": "Gymnosperms (conifers)"
+  },
+  {
+    "file": "koehler_oryza_sativa.jpg",
+    "commons_title": "File:Oryza sativa - Köhler–s Medizinal-Pflanzen-232.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File:Oryza_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-232.jpg",
+    "license": "Public domain",
+    "artist": "Franz Eugen Köhler",
+    "date": "1897",
+    "subject": "Monocots (Poaceae — Oryza sativa)"
+  },
+  {
+    "file": "koehler_zea_mays.jpg",
+    "commons_title": "File:Zea mays - Köhler–s Medizinal-Pflanzen-283.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File:Zea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg",
+    "license": "Public domain",
+    "artist": "Franz Eugen Köhler",
+    "date": "1897",
+    "subject": "Monocots (Poaceae — Zea mays)"
+  },
+  {
+    "file": "koehler_vitis_vinifera.jpg",
+    "commons_title": "File:Vitis vinifera - Köhler–s Medizinal-Pflanzen-145.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File:Vitis_vinifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-145.jpg",
+    "license": "Public domain",
+    "artist": "Franz Eugen Köhler",
+    "date": "1897",
+    "subject": "Eudicots (Vitaceae — Vitis vinifera)"
+  },
+  {
+    "file": "sturm_arabidopsis_thaliana.jpg",
+    "commons_title": "File:Arabis thaliana Sturm6.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File:Arabis_thaliana_Sturm6.jpg",
+    "license": "Public domain",
+    "artist": "Johann Georg Sturm / Jacob Sturm (Deutschlands Flora in Abbildungen)",
+    "date": "1796",
+    "subject": "Eudicots (Brassicaceae — Arabidopsis thaliana)"
+  }
+]

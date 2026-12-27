@@ -1,0 +1,15 @@
+# Large genome downloads, BUSCO/compleasm caches, raw NCBI/PubPlant dumps, Zenodo archives, and QC artifacts
+qc/
+mb_downloads/
+data/raw/
+data/refseq_raw/
+dist/
+
+# Local prompt/template notes (keep public repo focused)
+PROMPT.md
+PROMPT_FOR_SASKIA.md
+
+# OS / Python
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "atlas_id": "openplants",
+  "title": "OpenPlants",
+  "id": "openplants",
+  "name": "OpenPlants",
+  "tier": 1,
+  "status": "alpha",
+  "description": "Tier 1 taxonomic genome portal for Embryophyta (land plants: bryophytes, lycophytes, ferns, gymnosperms, basal angiosperms & magnoliids, monocots, and eudicots), reconciling public NCBI Datasets INSDC/RefSeq assemblies with peer-reviewed PubPlant records inside OpenLifeAtlas.",
+  "version": "2026.12",
+  "updated_at": "2026-12-27",
+  "license": "CC-BY-4.0",
+  "homepage": "https://openlifeatlas.github.io/openplants/",
+  "repository": "https://github.com/OpenLifeAtlas/openplants",
+  "data_url": "https://openlifeatlas.github.io/openplants/data/portal_index.json",
+  "child_portals": [
+    "openplantnlr"
+  ],
+  "related_portals": [
+    "openoomycetes",
+    "openfungi",
+    "openeffectors"
+  ],
+  "tree_topology": {
+    "path": "tree.json",
+    "version": "1.0.0"
+  },
+  "taxonomy": {
+    "supergroup": "Archaeplastida",
+    "clade_name": "Embryophyta",
+    "wikidata_qid": "Q192154",
+    "ncbi_taxid": 3193,
+    "lineage_path": [
+      "Eukaryota",
+      "Diphoda",
+      "Diaphoretickes",
+      "Archaeplastida",
+      "Viridiplantae",
+      "Streptophyta",
+      "Embryophyta"
+    ]
+  },
+  "urls": {
+    "home": "https://openlifeatlas.github.io/openplants/",
+    "repo": "https://github.com/OpenLifeAtlas/openplants",
+    "manifest": "https://openlifeatlas.github.io/openplants/manifest.json",
+    "portal_index": "https://openlifeatlas.github.io/openplants/data/portal_index.json",
+    "search_template": "https://openlifeatlas.github.io/openplants/?q={query}&taxid={taxid}&checksum={checksum}"
+  },
+  "pillars": {
+    "reference_core": {
+      "id": "RefPlantGenomes",
+      "name": "Validated Reference Core",
+      "count": 22,
+      "refseq_local_shard_count": 18,
+      "metadata_only_non_refseq_count": 4,
+      "human_verified_count": 0,
+      "ai_extracted_count": 22
+    },
+    "literature_index": {
+      "id": "PlantGenomeIndex",
+      "name": "Living Literature Index",
+      "count": 1993,
+      "updates_or_errata_count": 0,
+      "human_verified_count": 0,
+      "ai_extracted_count": 1993
+    }
+  },
+  "counts": {
+    "total_listed_records": 10733,
+    "ncbi_assemblies": 9921,
+    "ncbi_distinct_species": 4094,
+    "ncbi_refseq_assemblies": 211,
+    "ncbi_genbank_assemblies": 9710,
+    "ncbi_reference_genomes": 4011,
+    "complete_genomes": 284,
+    "chromosome_genomes": 5090,
+    "annotated_assemblies": 916,
+    "pubplant_embryophyta_species": 2795,
+    "pubplant_angiosperm_species": 2570,
+    "pubplant_matched_species": 1983,
+    "pubplant_matched_assemblies": 6927,
+    "ncbi_only_assemblies": 2994,
+    "pubplant_only_external_metadata": 812,
+    "pubplant_outgroup_algae_excluded": 176,
+    "clade_groups": 7,
+    "clade_orders": 129,
+    "clade_families": 400,
+    "reference_genomes": 22,
+    "literature_papers": 1993,
+    "refseq_extracted_assemblies": 211,
+    "refseq_local_shard_assemblies": 18,
+    "refseq_genes_total": 9762789,
+    "refseq_protein_coding_genes": 7106185,
+    "refseq_proteins_total": 10518417,
+    "refseq_nlr_candidate_proteins": 152876,
+    "refseq_genes_with_go": 5072195
+  },
+  "qc": {
+    "strategy": "NCBI RefSeq EGAP pre-computed BUSCO scores (mixed lineages/versions disclosed per assembly) + local compleasm protein (longest-isoform, embryophyta_odb10) supplement for the 3 NCBI-unreported species; genomic miniprot skipped on 32 GB RAM host (305.4 Gb combined DNA).",
+    "ncbi_busco_reported": 208,
+    "ncbi_busco_unreported": 3,
+    "compleasm_protein_supplement_scored": 3,
+    "compleasm_supplement_lineage": "embryophyta_odb10",
+    "compleasm_supplement_tool": "compleasm 0.2.10 (protein mode, longest isoform per gene)"
+  },
+  "refseq": {
+    "source": "NCBI RefSeq FTP (taxon 3193, Embryophyta \u2014 annotation/proteome only; no genomic FASTA downloads)",
+    "target_assemblies": 211,
+    "extracted_assemblies": 211,
+    "with_local_site_shards": 18,
+    "genes_total": 9762789,
+    "protein_coding_genes": 7106185,
+    "proteins_total": 10518417,
+    "longest_isoform_proteins": 7106185,
+    "isoforms_extra": 3412232,
+    "nlr_candidate_proteins": 152876,
+    "genes_with_go": 5072195,
+    "local_tsv_gz_mb": 1069.64,
+    "site_shards_gz_mb": 83.07,
+    "checksum_spec": "SHA-256 hex (lowercase) of uppercase amino acid sequence with whitespace and trailing '*' removed."
+  },
+  "identifiers_supported": [
+    "wikidata_qid",
+    "ncbi_taxid",
+    "insdc_accession",
+    "sha256_protein",
+    "uniprot",
+    "doi"
+  ],
+  "curation": {
+    "model": "ai-assisted-human-verified",
+    "ai_disclosure": "Metadata ingestion, PubPlant\u2013NCBI reconciliation, Europe PMC repository extraction, taxonomy rollups, and candidate RefPlantGenomes/PlantGenomeIndex compilation were assisted by AI workflows using live NCBI Datasets, NCBI RefSeq FTP, PubPlant (plabipd.de), and Europe PMC APIs. Records carry explicit curation_status flags (ai_extracted vs. human_verified), non-NCBI PubPlant entries are explicitly marked record_scope='metadata-only' with no invented accessions, and NLR candidate counts are automated keyword screens rather than RefPlantNLR-validated assignments."
+  },
+  "release": {
+    "version": "2026.12",
+    "updated_at": "2026-12-27T18:17:49Z",
+    "license_data": "CC-BY-4.0",
+    "license_code": "MIT"
+  }
+}

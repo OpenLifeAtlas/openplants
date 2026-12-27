@@ -1,0 +1,388 @@
+{
+  "snapshot_utc": "2026-12-27T16:57:46Z",
+  "snapshot_date": "2026-12-27",
+  "taxon": "Embryophyta",
+  "ncbi_taxid": 3193,
+  "wikidata_qid": "Q192154",
+  "master_catalog": {
+    "total_records": 10733,
+    "distinct_species_union_approx": 4906,
+    "by_pubplant_status": {
+      "PubPlant + NCBI matched": 6927,
+      "NCBI-only": 2994,
+      "PubPlant-only (non-NCBI, metadata-only)": 812
+    },
+    "by_assembly_source": {
+      "RefSeq": 211,
+      "GenBank": 9710,
+      "External": 812
+    },
+    "by_record_scope": {
+      "refseq-phase2-target": 211,
+      "metadata-only": 10522
+    },
+    "by_clade_group": {
+      "Eudicots": 7736,
+      "Monocots": 2273,
+      "Bryophytes": 404,
+      "Basal angiosperms & magnoliids": 181,
+      "Gymnosperms": 84,
+      "Ferns": 38,
+      "Lycophytes": 17
+    }
+  },
+  "ncbi": {
+    "raw_all_jsonl": 10209,
+    "raw_refseq_jsonl": 211,
+    "deduped_paired_gcas_replaced_by_gcf": 211,
+    "excluded_non_current": 77,
+    "excluded_breakdown": {
+      "GenBank|previous": 4,
+      "GenBank|suppressed": 15,
+      "RefSeq|suppressed": 58
+    },
+    "canonical_assemblies": 9921,
+    "refseq_assemblies": 211,
+    "genbank_only_assemblies": 9710,
+    "distinct_species_by_taxid": 4094,
+    "distinct_genera": 1662,
+    "distinct_families": 371,
+    "ncbi_reference_assemblies": 4011,
+    "complete_assemblies": 284,
+    "chromosome_assemblies": 5090,
+    "scaffold_assemblies": 3412,
+    "contig_assemblies": 1135,
+    "annotated_assemblies": 916,
+    "atypical_flagged_assemblies": 710,
+    "clade_group_counts": {
+      "Eudicots": 7134,
+      "Monocots": 2140,
+      "Bryophytes": 383,
+      "Basal angiosperms & magnoliids": 145,
+      "Gymnosperms": 78,
+      "Ferns": 30,
+      "Lycophytes": 11
+    },
+    "refseq_211": {
+      "count": 211,
+      "target_baseline": 211,
+      "delta_from_211": 0,
+      "distinct_species_by_taxid": 211,
+      "status_counts": {
+        "current": 210,
+        "suppressed": 1
+      },
+      "suppressed_or_non_current": [
+        {
+          "accession": "GCF_002127325.2",
+          "organism_name": "Helianthus annuus",
+          "paired_accession": "GCA_002127325.2",
+          "assembly_status": "suppressed"
+        }
+      ],
+      "annotated_count": 211,
+      "reference_count": 209,
+      "by_level": {
+        "Chromosome": 159,
+        "Scaffold": 28,
+        "Complete Genome": 16,
+        "Contig": 8
+      },
+      "by_clade_group": {
+        "Eudicots": 153,
+        "Monocots": 33,
+        "Basal angiosperms & magnoliids": 13,
+        "Ferns": 5,
+        "Gymnosperms": 5,
+        "Lycophytes": 1,
+        "Bryophytes": 1
+      },
+      "total_genome_gb": 305.35,
+      "median_size_mb": 673.12,
+      "min_genome": {
+        "accession": "GCF_000001735.4",
+        "organism_name": "Arabidopsis thaliana",
+        "size_mb": 119.15
+      },
+      "max_genome": {
+        "accession": "GCF_031772625.1",
+        "organism_name": "Pinus tabuliformis",
+        "size_gb": 24.41
+      },
+      "genomes_over_4gb": [
+        {
+          "accession": "GCF_002575655.3",
+          "organism_name": "Aegilops tauschii subsp. strangulata",
+          "size_gb": 4.12,
+          "clade_group": "Monocots"
+        },
+        {
+          "accession": "GCF_904849725.1",
+          "organism_name": "Hordeum vulgare subsp. vulgare",
+          "size_gb": 4.23,
+          "clade_group": "Monocots"
+        },
+        {
+          "accession": "GCF_053477565.2",
+          "organism_name": "Lygodium microphyllum",
+          "size_gb": 4.75,
+          "clade_group": "Ferns"
+        },
+        {
+          "accession": "GCF_014529385.1",
+          "organism_name": "Adiantum capillus-veneris",
+          "size_gb": 4.82,
+          "clade_group": "Ferns"
+        },
+        {
+          "accession": "GCF_056163025.1",
+          "organism_name": "Triticum urartu",
+          "size_gb": 4.88,
+          "clade_group": "Monocots"
+        },
+        {
+          "accession": "GCF_046630445.1",
+          "organism_name": "Rutidosis leptorrhynchoides",
+          "size_gb": 5.64,
+          "clade_group": "Eudicots"
+        },
+        {
+          "accession": "GCF_030272615.1",
+          "organism_name": "Cryptomeria japonica",
+          "size_gb": 9.05,
+          "clade_group": "Gymnosperms"
+        },
+        {
+          "accession": "GCF_028749045.1",
+          "organism_name": "Cupressus sempervirens",
+          "size_gb": 10.01,
+          "clade_group": "Gymnosperms"
+        },
+        {
+          "accession": "GCF_982231675.1",
+          "organism_name": "Taxus baccata",
+          "size_gb": 10.19,
+          "clade_group": "Gymnosperms"
+        },
+        {
+          "accession": "GCF_002162155.2",
+          "organism_name": "Triticum dicoccoides",
+          "size_gb": 10.68,
+          "clade_group": "Monocots"
+        },
+        {
+          "accession": "GCF_028583015.1",
+          "organism_name": "Wollemia nobilis",
+          "size_gb": 11.59,
+          "clade_group": "Gymnosperms"
+        },
+        {
+          "accession": "GCF_018294505.1",
+          "organism_name": "Triticum aestivum",
+          "size_gb": 14.57,
+          "clade_group": "Monocots"
+        },
+        {
+          "accession": "GCF_031772625.1",
+          "organism_name": "Pinus tabuliformis",
+          "size_gb": 24.41,
+          "clade_group": "Gymnosperms"
+        }
+      ],
+      "genomes_1gb_to_4gb_count": 54,
+      "genomes_under_1gb_count": 144
+    },
+    "refseq_211_matched_to_pubplant": 193,
+    "refseq_211_ncbi_only_count": 18,
+    "refseq_211_ncbi_only_sample": [
+      {
+        "accession": "GCF_000801105.2",
+        "organism_name": "Raphanus sativus",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_002162155.2",
+        "organism_name": "Triticum dicoccoides",
+        "clade_group": "Monocots"
+      },
+      {
+        "accession": "GCF_002168275.2",
+        "organism_name": "Theobroma umbraticum",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_004785595.1",
+        "organism_name": "Juglans microcarpa x Juglans regia",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_014773155.1",
+        "organism_name": "Arachis stenosperma",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_021117445.2",
+        "organism_name": "Syzygium oleosum",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_028583015.1",
+        "organism_name": "Wollemia nobilis",
+        "clade_group": "Gymnosperms"
+      },
+      {
+        "accession": "GCF_028749045.1",
+        "organism_name": "Cupressus sempervirens",
+        "clade_group": "Gymnosperms"
+      },
+      {
+        "accession": "GCF_029784015.1",
+        "organism_name": "Lycium ferocissimum",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_033153095.1",
+        "organism_name": "Gastrolobium bilobum",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_043159265.1",
+        "organism_name": "Tasmannia lanceolata",
+        "clade_group": "Basal angiosperms & magnoliids"
+      },
+      {
+        "accession": "GCF_046630445.1",
+        "organism_name": "Rutidosis leptorrhynchoides",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_051521515.1",
+        "organism_name": "Lactuca serriola",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_059791555.1",
+        "organism_name": "Nymphaea micrantha",
+        "clade_group": "Basal angiosperms & magnoliids"
+      },
+      {
+        "accession": "GCF_907164915.1",
+        "organism_name": "Impatiens glandulifera",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_963921425.1",
+        "organism_name": "Dryas octopetala",
+        "clade_group": "Eudicots"
+      },
+      {
+        "accession": "GCF_982231675.1",
+        "organism_name": "Taxus baccata",
+        "clade_group": "Gymnosperms"
+      },
+      {
+        "accession": "GCF_984573655.1",
+        "organism_name": "Nuphar pumila",
+        "clade_group": "Basal angiosperms & magnoliids"
+      }
+    ]
+  },
+  "pubplant": {
+    "updated": "Dec 18 2026",
+    "source_url": "https://www.plabipd.de/pubplant_main.html",
+    "citation_doi": "10.3389/fpls.2025.1603547",
+    "pubplant_tab_rows": 2971,
+    "json_total_species": 2970,
+    "embryophyta_total_species": 2794,
+    "angiosperm_species": 2570,
+    "non_angiosperm_embryophyta_species": 224,
+    "outgroup_algae_excluded_total": 176,
+    "outgroup_algae_by_division": {
+      "Chlorophyta": 129,
+      "Rhodophyta": 27,
+      "Charophyta": 17,
+      "Rhodelphidophyta": 1,
+      "Glaucophyta": 1,
+      "Prasinodermophyta": 1
+    },
+    "tab_rows_not_matched_to_json_count": 11,
+    "top_25_families": {
+      "Poaceae": 234,
+      "Fabaceae": 195,
+      "Rosaceae": 148,
+      "Solanaceae": 144,
+      "Brassicaceae": 111,
+      "Asteraceae": 79,
+      "Lamiaceae": 67,
+      "Malvaceae": 67,
+      "Myrtaceae": 55,
+      "Orchidaceae": 54,
+      "Vitaceae": 48,
+      "Salicaceae": 48,
+      "Amaranthaceae": 44,
+      "Ericaceae": 39,
+      "Rutaceae": 36,
+      "Cucurbitaceae": 34,
+      "Cyperaceae": 32,
+      "Fagaceae": 32,
+      "Apiaceae": 27,
+      "Rubiaceae": 25,
+      "Oleaceae": 25,
+      "Orobanchaceae": 24,
+      "Polygonaceae": 24,
+      "Araceae": 21,
+      "Sapindaceae": 21
+    },
+    "year_range": {
+      "min": "2000",
+      "max": "2026"
+    }
+  },
+  "reconciliation": {
+    "pubplant_embryophyta_matched_species": 1983,
+    "pubplant_embryophyta_matched_pct": 70.95,
+    "pubplant_embryophyta_unmatched_species": 812,
+    "pubplant_embryophyta_unmatched_angiosperms": 771,
+    "pubplant_embryophyta_unmatched_non_angiosperms": 41,
+    "pubplant_unmatched_by_clade_group": {
+      "Eudicots": 602,
+      "Monocots": 133,
+      "Basal angiosperms & magnoliids": 36,
+      "Bryophytes": 21,
+      "Ferns": 8,
+      "Lycophytes": 6,
+      "Gymnosperms": 6
+    },
+    "pubplant_only_by_repository": {
+      "External (via PubPlant; repository unspecified)": 762,
+      "NGDC / GWH (CNCB)": 22,
+      "Sol Genomics": 11,
+      "NCBI BioProject (raw/pending)": 7,
+      "NCBI BioProject": 4,
+      "Phytozome (JGI)": 1,
+      "Zenodo": 1,
+      "CoGe": 1,
+      "CNGBdb": 1,
+      "Phytozome (JGI) (mentioned in paper)": 1,
+      "GDR (Rosaceae)": 1
+    },
+    "ncbi_assemblies_matched_to_pubplant": 6927,
+    "ncbi_species_matched_to_pubplant": 1957,
+    "ncbi_only_assemblies": 2994,
+    "match_methods_for_pubplant_species": {
+      "exact_species": 1858,
+      "taxdump_synonym": 72,
+      "pubplant_synonym_exact": 18,
+      "hybrid_normalized_species": 12,
+      "binomial_prefix": 6,
+      "pubplant_synonym_taxdump": 6,
+      "hybrid_expanded_species": 5,
+      "exact_organism_binomial": 3,
+      "pubplant_synonym_hybrid": 1,
+      "verified_bioproject_same_genus": 1,
+      "exact_species_pubplant_tab": 1
+    },
+    "repo_cache_queried_count": 812,
+    "repo_cache_verified_count": 50
+  }
+}

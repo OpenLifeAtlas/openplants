@@ -1,0 +1,4 @@
+# OpenPlants core build scripts use Python 3.10+ standard library only.
+# Optional validator dependency for checking manifest.json against the upstream
+# OpenLifeAtlas Draft 2020-12 JSON Schema:
+# jsonschema[format]>=4.18

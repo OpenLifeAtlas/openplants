@@ -1,0 +1,55 @@
+{
+  "updated_utc": "2026-12-27T17:26:40Z",
+  "lineage": "embryophyta_odb10",
+  "note": "Supplementary local compleasm protein scores run ONLY for the 3 RefSeq Embryophyta assemblies lacking NCBI annotation_info.busco. All 3 remain explicitly labeled 'Not reported by NCBI' in the NCBI BUSCO field.",
+  "entries": {
+    "GCF_000001735.4": {
+      "source": "compleasm 0.2.10 protein (longest-isoform per gene; local supplement \u2014 NCBI BUSCO not reported)",
+      "ncbi_status": "Not reported by NCBI",
+      "mode": "longest-isoform proteome",
+      "proteins_evaluated": 27562,
+      "proteins_total": 48265,
+      "lineage": "embryophyta_odb10",
+      "elapsed_sec": 156.1,
+      "complete_pct": 99.63,
+      "single_copy_pct": 91.7,
+      "duplicated_pct": 7.93,
+      "fragmented_pct": 0.06,
+      "missing_pct": 0.31,
+      "total_count": 1614,
+      "raw_summary": "# compleasm version is: 0.2.10 | # The lineage dataset is: embryophyta_odb10 (Creation date: 2024-01-08, number of genomes: 50, number of BUSCOs: 1614) | ## lineage: embryophyta_odb10 | S:91.70%, 1480 | D:7.93%, 128 | F:0.06%, 1 | M:0.31%, 5 | N:1614"
+    },
+    "GCF_000309985.3": {
+      "source": "compleasm 0.2.10 protein (longest-isoform per gene; local supplement \u2014 NCBI BUSCO not reported)",
+      "ncbi_status": "Not reported by NCBI",
+      "mode": "longest-isoform proteome",
+      "proteins_evaluated": 41403,
+      "proteins_total": 60607,
+      "lineage": "embryophyta_odb10",
+      "elapsed_sec": 206.2,
+      "complete_pct": 99.14,
+      "single_copy_pct": 77.08,
+      "duplicated_pct": 22.06,
+      "fragmented_pct": 0.31,
+      "missing_pct": 0.56,
+      "total_count": 1614,
+      "raw_summary": "# compleasm version is: 0.2.10 | # The lineage dataset is: embryophyta_odb10 (Creation date: 2024-01-08, number of genomes: 50, number of BUSCOs: 1614) | ## lineage: embryophyta_odb10 | S:77.08%, 1244 | D:22.06%, 356 | F:0.31%, 5 | M:0.56%, 9 | N:1614"
+    },
+    "GCF_001531365.2": {
+      "source": "compleasm 0.2.10 protein (longest-isoform per gene; local supplement \u2014 NCBI BUSCO not reported)",
+      "ncbi_status": "Not reported by NCBI",
+      "mode": "longest-isoform proteome",
+      "proteins_evaluated": 26313,
+      "proteins_total": 38393,
+      "lineage": "embryophyta_odb10",
+      "elapsed_sec": 196.9,
+      "complete_pct": 98.82,
+      "single_copy_pct": 86.8,
+      "duplicated_pct": 12.02,
+      "fragmented_pct": 0.68,
+      "missing_pct": 0.5,
+      "total_count": 1614,
+      "raw_summary": "# compleasm version is: 0.2.10 | # The lineage dataset is: embryophyta_odb10 (Creation date: 2024-01-08, number of genomes: 50, number of BUSCOs: 1614) | ## lineage: embryophyta_odb10 | S:86.80%, 1401 | D:12.02%, 194 | F:0.68%, 11 | M:0.50%, 8 | N:1614"
+    }
+  }
+}

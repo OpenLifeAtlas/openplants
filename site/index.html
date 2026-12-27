@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenPlants — Embryophyta Biology, Evolution &amp; Genome Atlas</title>
+  <meta name="description" content="Tier 1 OpenLifeAtlas portal covering Embryophyta (land plants: bryophytes, lycophytes, ferns, gymnosperms, basal angiosperms, monocots, and eudicots), reconciling public NCBI Datasets assemblies with PubPlant peer-reviewed records, RefSeq-211 gene/protein rollups, and local Tier A tables for RefPlantGenomes.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B1814'/%3E%3Cpath d='M16 25V9M16 14c-4.5-.2-7.5-3-8-7.5 4.5.3 7.5 3.1 8 7.5zM16 18c4.2-.2 7-2.6 7.5-6.6-4.1.2-6.9 2.6-7.5 6.6z' fill='none' stroke='%23F6F2EA' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <button type="button" class="brand-link" id="brand-home">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <rect width="32" height="32" fill="#1B1814"></rect>
+            <path d="M16 25V9M16 14c-4.5-.2-7.5-3-8-7.5 4.5.3 7.5 3.1 8 7.5zM16 18c4.2-.2 7-2.6 7.5-6.6-4.1.2-6.9 2.6-7.5 6.6z" fill="none" stroke="#F6F2EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="brand-wordmark">OpenPlants</span>
+        </button>
+        <a class="brand-parent" href="https://github.com/OpenLifeAtlas" target="_blank" rel="noopener noreferrer">OpenLifeAtlas / Archaeplastida / Embryophyta</a>
+      </div>
+
+      <nav class="primary-nav" role="tablist" aria-label="Portal sections">
+        <button type="button" role="tab" class="nav-tab" id="nav-overview" aria-selected="true" aria-controls="view-overview" data-view="overview">
+          <span>Overview</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-genomes" aria-selected="false" aria-controls="view-genomes" data-view="genomes" tabindex="-1">
+          <span>Genomes</span>
+          <span class="nav-count" id="nav-count-genomes">—</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-genes" aria-selected="false" aria-controls="view-genes" data-view="genes" tabindex="-1">
+          <span>Genes</span>
+          <span class="nav-count" id="nav-count-genes">—</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-proteins" aria-selected="false" aria-controls="view-proteins" data-view="proteins" tabindex="-1">
+          <span>Proteins</span>
+          <span class="nav-count" id="nav-count-proteins">—</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-lit" aria-selected="false" aria-controls="view-lit" data-view="lit" tabindex="-1">
+          <span>Literature</span>
+          <span class="nav-count" id="nav-count-lit">—</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-tree" aria-selected="false" aria-controls="view-tree" data-view="tree" tabindex="-1">
+          <span>Clade tree</span>
+          <span class="nav-count" id="nav-count-tree">—</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div id="load-error" class="container load-error" style="margin-top:18px;" role="alert" hidden></div>
+
+    <!-- ===================================================================
+         VIEW 1: OVERVIEW
+         =================================================================== -->
+    <div id="view-overview" role="tabpanel" aria-labelledby="nav-overview">
+      <section class="hero-band" aria-label="Introduction">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">Mosses, ferns, conifers, flowers, and their genomes.</h1>
+            <p class="hero-lead">
+              <strong>Embryophyta</strong> (<a class="mono-id" href="https://www.wikidata.org/wiki/Q192154" target="_blank" rel="noopener noreferrer">Q192154</a> · <code>taxid:3193</code>) unites every land plant lineage — from bryophytes, lycophytes, and ferns to gymnosperms and flowering plants — reconciling public NCBI INSDC/RefSeq assemblies with peer-reviewed <strong>PubPlant</strong> genome literature.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn--primary" id="hero-open-genomes">Explore genome catalog</button>
+              <button type="button" class="btn btn--secondary" id="hero-open-ref">RefPlantGenomes</button>
+            </div>
+            <div class="hero-figures" aria-label="Dataset summary">
+              <div class="hero-fig">
+                <span class="hero-fig-num" id="ov-total">—</span>
+                <span class="hero-fig-label">Listed Embryophyta</span>
+              </div>
+              <div class="hero-fig">
+                <span class="hero-fig-num" id="ov-angio">—</span>
+                <span class="hero-fig-label">PubPlant angiosperms</span>
+              </div>
+              <div class="hero-fig">
+                <span class="hero-fig-num" id="ov-refseq">—</span>
+                <span class="hero-fig-label">RefSeq assemblies</span>
+              </div>
+              <div class="hero-fig">
+                <span class="hero-fig-num" id="ov-proteins">—</span>
+                <span class="hero-fig-label">RefSeq proteins</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="plate-figure">
+            <div class="plate-frame">
+              <img class="plate-img plate-img--blend" src="./assets/images/sturm_arabidopsis_thaliana.jpg" width="734" height="1100" alt="Historical botanical plate of Arabidopsis thaliana (labeled Arabis thaliana) showing basal rosette, flowers, and siliques by Jacob Sturm (1796)">
+            </div>
+            <figcaption class="plate-caption">
+              Plate I. <em>Arabidopsis thaliana</em> (syn. <em>Arabis thaliana</em>, Brassicaceae) — rosette, floral dissections, and siliques. Johann Georg Sturm &amp; Jacob Sturm, <em>Deutschlands Flora in Abbildungen</em> (1796), public domain (<a href="https://commons.wikimedia.org/wiki/File:Arabis_thaliana_Sturm6.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band band--paper-2" aria-label="Catalog highlights">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">What the live snapshot shows</h2>
+            <p class="section-intro">Reconciling live <strong>NCBI Datasets</strong> (<code>taxid 3193</code>, public <code>GCA_</code>/<code>GCF_</code>) with <strong>PubPlant</strong> (<code>plabipd.de</code>, updated Dec 18, 2026) — keeping 176 primary algae outgroups strictly separate and labeling non-NCBI entries <code>metadata-only</code>.</p>
+          </div>
+          <div class="highlights-grid">
+            <article class="highlight-cell">
+              <span class="highlight-num" id="hl-total">—</span>
+              <h3>NCBI + PubPlant catalog</h3>
+              <p id="hl-total-desc">Public Embryophyta assemblies reconciled with peer-reviewed external genome reports (never inventing accessions).</p>
+              <button type="button" class="highlight-action" data-jump="all">Browse all listed genomes</button>
+            </article>
+            <article class="highlight-cell">
+              <span class="highlight-num" id="hl-pp">—</span>
+              <h3>PubPlant angiosperms</h3>
+              <p id="hl-pp-desc">Published flowering plant species plus non-angiosperm land plants tracked with peer-reviewed DOIs.</p>
+              <button type="button" class="highlight-action" data-jump="pubplant">Open PubPlant view</button>
+            </article>
+            <article class="highlight-cell">
+              <span class="highlight-num" id="hl-refseq">—</span>
+              <h3>RefSeq-211 QC coverage</h3>
+              <p id="hl-refseq-desc">NCBI RefSeq EGAP BUSCO scores (208/211, mixed lineages shown per row) plus 3 local <code>compleasm protein</code> supplements.</p>
+              <button type="button" class="highlight-action" data-jump="refseq">View RefSeq (211)</button>
+            </article>
+            <article class="highlight-cell">
+              <span class="highlight-num" id="hl-genes">—</span>
+              <h3>Gene &amp; protein scale</h3>
+              <p id="hl-genes-desc">Summary stats &amp; length histograms for all 211 RefSeqs; full local Tier A search tables for 18 core RefSeq models.</p>
+              <button type="button" class="highlight-action" data-open-view="genes">Explore Genes tab</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-label="Land plant biology">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Embryophyta versus algae, fungi, and oomycetes</h2>
+            <p class="section-intro">Colonizing land ~470 million years ago reshaped plant genomes through retained embryos, vascular innovations, repeated whole-genome duplications, and sprawling NLR immune receptor repertoires.</p>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <div class="prose">
+                <p>
+                  Land plants anchor terrestrial primary production and human agriculture — from compact bryophytes (<em>Physcomitrium patens</em>, <em>Marchantia polymorpha</em>) and flowering plant models (<em>Arabidopsis thaliana</em>) to polyploid cereal staples (<em>Oryza sativa</em>, <em>Zea mays</em>, <em>Triticum aestivum</em>) and 24-gigabase conifers (<em>Pinus tabuliformis</em>).
+                </p>
+                <p>
+                  Unlike primary green/red algae excluded as outgroups in this portal, Embryophyta protect a multicellular <strong>embryo</strong> on the maternal gametophyte and exhibit alternation of generations with a cuticle-bearing sporophyte. Unlike fungi and oomycetes, they perform <strong>oxygenic photosynthesis</strong> via primary plastids, store <strong>starch</strong>, and construct cellulose–hemicellulose–pectin cell walls.
+                </p>
+              </div>
+
+              <div class="compare-wrap">
+                <table class="compare-table" aria-label="Comparison of Embryophyta, primary algae, true fungi, and oomycetes">
+                  <thead>
+                    <tr>
+                      <th scope="col">Trait</th>
+                      <th scope="col">Embryophyta</th>
+                      <th scope="col">Primary algae*</th>
+                      <th scope="col">True fungi</th>
+                      <th scope="col">Oomycetes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Supergroup</th>
+                      <td class="col-focus">Archaeplastida</td>
+                      <td>Archaeplastida</td>
+                      <td>Amorphea</td>
+                      <td>TSAR (Stramenopiles)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cell wall</th>
+                      <td class="col-focus">Cellulose &amp; pectin</td>
+                      <td>Cellulose / sulfated</td>
+                      <td>Chitin &amp; β-glucans</td>
+                      <td>Cellulose &amp; β-glucans</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Primary plastids</th>
+                      <td class="col-focus">Yes (chlorophyll a/b)</td>
+                      <td>Yes (a/b or a/phycobilin)</td>
+                      <td>Absent</td>
+                      <td>Absent</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Carbon storage</th>
+                      <td class="col-focus">Starch (plastid)</td>
+                      <td>Starch / floridean</td>
+                      <td>Glycogen</td>
+                      <td>Mycolaminarin</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Multicellular embryo</th>
+                      <td class="col-focus">Yes (matrotrophic)</td>
+                      <td>Absent</td>
+                      <td>Absent</td>
+                      <td>Absent</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">RefSeq genome span</th>
+                      <td class="col-focus">119 Mb – 24.4 Gb</td>
+                      <td>Excluded outgroup</td>
+                      <td>~2.5 Mb – &gt;1 Gb</td>
+                      <td>~35 – 250+ Mb</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-top:8px;font-size:0.78rem;color:var(--color-muted);">*176 PubPlant primary algae species (<em>Chlorophyta</em>, <em>Charophyta</em>, <em>Rhodophyta</em>, <em>Glaucophyta</em>, <em>Rhodelphidophyta</em>, <em>Prasinodermophyta</em>) are preserved separately in <a href="./data/pubplant_outgroups.tsv.gz" download="pubplant_outgroups.tsv.gz">pubplant_outgroups.tsv.gz</a> and excluded from land plant totals.</p>
+            </div>
+
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img plate-img--blend" src="./assets/images/koehler_oryza_sativa.jpg" width="840" height="1100" alt="Franz Eugen Köhler botanical plate of Oryza sativa showing panicle, spikelet dissection, anthers, and grain">
+              </div>
+              <figcaption class="plate-caption">
+                Plate II. <em>Oryza sativa</em> (Poaceae, monocots) — habit, panicle, spikelet dissection, and caryopsis. Köhler’s <em>Medizinal-Pflanzen</em> (1897), public domain (<a href="https://commons.wikimedia.org/wiki/File:Oryza_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-232.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="plate-pair">
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img plate-img--blend" src="./assets/images/koehler_zea_mays.jpg" width="807" height="1100" alt="Franz Eugen Köhler botanical plate of Zea mays showing prop roots, tassel, ear, and kernel sections">
+              </div>
+              <figcaption class="plate-caption">
+                Plate III. <em>Zea mays</em> (Poaceae, monocots) — brace roots, staminate tassel, ear, and kernel sections. Köhler’s <em>Medizinal-Pflanzen</em> (1897), public domain (<a href="https://commons.wikimedia.org/wiki/File:Zea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img plate-img--blend" src="./assets/images/koehler_vitis_vinifera.jpg" width="898" height="1100" alt="Franz Eugen Köhler botanical plate of Vitis vinifera showing lobed leaf, floral cluster, berries, and seed cross-sections">
+              </div>
+              <figcaption class="plate-caption">
+                Plate IV. <em>Vitis vinifera</em> (Vitaceae, eudicots) — foliage, floral organs, fruit cluster, and seed anatomy. Köhler’s <em>Medizinal-Pflanzen</em> (1897), public domain (<a href="https://commons.wikimedia.org/wiki/File:Vitis_vinifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-145.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--paper-2" aria-label="Evolution inside Archaeplastida">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Evolution inside Archaeplastida</h2>
+            <p class="section-intro">In the OpenLifeAtlas consensus tree, Embryophyta branch inside <code>Viridiplantae → Streptophyta</code> within <code>Archaeplastida</code> — sister to paraphyletic streptophyte algae (charophytes) and distinct from Amorphea (fungi, animals) and TSAR (oomycetes).</p>
+          </div>
+
+          <p class="cladogram-scroll-hint">Scroll sideways to view full tree →</p>
+          <div class="cladogram-wrap" role="region" aria-label="Simplified cladogram placing Embryophyta inside Archaeplastida, Viridiplantae, and Streptophyta">
+            <svg class="cladogram-svg" viewBox="0 0 1000 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phylogenomic cladogram showing Eukaryota splitting into Opimoda/Amorphea and Diphoda/Diaphoretickes, leading through Archaeplastida, Viridiplantae, and Streptophyta to Embryophyta and its seven major clade groups">
+              <style>
+                .cg-line { fill: none; stroke: #8e8373; stroke-width: 1.5; }
+                .cg-emb { fill: none; stroke: #1d4a96; stroke-width: 2.2; }
+                .cg-lbl { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px; fill: #38332c; }
+                .cg-lbl-strong { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px; font-weight: 600; fill: #1b1814; }
+                .cg-lbl-emb { font-family: "Bodoni Moda", Georgia, serif; font-size: 21px; font-weight: 500; fill: #1d4a96; }
+                .cg-lbl-muted { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #5d554a; }
+                .cg-node { fill: #f6f2ea; stroke: #8e8373; stroke-width: 1.5; }
+                .cg-node-emb { fill: #1d4a96; stroke: #1d4a96; stroke-width: 1.5; }
+              </style>
+              <!-- Root Eukaryota -->
+              <line class="cg-line" x1="12" y1="180" x2="76" y2="180"></line>
+              <text class="cg-lbl-strong" x="10" y="166">Eukaryota</text>
+
+              <!-- Opimoda / Amorphea outgroup -->
+              <path class="cg-line" d="M76,180 L76,48 L190,48"></path>
+              <text class="cg-lbl-muted" x="88" y="38">Opimoda · Amorphea</text>
+              <text class="cg-lbl" x="200" y="52">Fungi (OpenFungi) &amp; Animalia (Metazoa)</text>
+
+              <!-- Diphoda -> Diaphoretickes -->
+              <path class="cg-emb" d="M76,180 L76,216 L186,216"></path>
+              <text class="cg-lbl-muted" x="86" y="206" style="fill:#1d4a96;font-weight:500;">Diphoda · Diaphoretickes</text>
+
+              <!-- TSAR outgroup -->
+              <path class="cg-line" d="M186,216 L186,98 L280,98"></path>
+              <text class="cg-lbl-muted" x="196" y="89">TSAR</text>
+              <text class="cg-lbl" x="290" y="102">Stramenopiles / Oomycota (OpenOomycetes)</text>
+
+              <!-- Archaeplastida -->
+              <path class="cg-emb" d="M186,216 L186,226 L300,226"></path>
+              <text class="cg-lbl-muted" x="196" y="246" style="fill:#1d4a96;font-weight:500;">Archaeplastida</text>
+
+              <!-- Rhodophyta / Glaucophyta outgroups -->
+              <path class="cg-line" d="M300,226 L300,148 L392,148"></path>
+              <text class="cg-lbl" x="402" y="152">Rhodophyta &amp; Glaucophyta (excluded outgroups)</text>
+
+              <!-- Viridiplantae -->
+              <path class="cg-emb" d="M300,226 L300,236 L402,236"></path>
+              <text class="cg-lbl-muted" x="310" y="256" style="fill:#1d4a96;font-weight:500;">Viridiplantae</text>
+
+              <!-- Chlorophyta outgroup -->
+              <path class="cg-line" d="M402,236 L402,190 L470,190"></path>
+              <text class="cg-lbl" x="480" y="194">Chlorophyta (green algae — excluded outgroup)</text>
+
+              <!-- Streptophyta -->
+              <path class="cg-emb" d="M402,236 L402,276 L496,276"></path>
+              <text class="cg-lbl-muted" x="412" y="296" style="fill:#1d4a96;font-weight:500;">Streptophyta</text>
+
+              <!-- Charophyte grade -->
+              <path class="cg-line" d="M496,276 L496,232 L548,232"></path>
+              <text class="cg-lbl" x="558" y="236">Streptophyte algae / Charophyta (grade)</text>
+
+              <!-- Embryophyta -->
+              <path class="cg-emb" d="M496,276 L496,288 L544,288"></path>
+              <circle class="cg-node" cx="76" cy="180" r="3.5"></circle>
+              <circle class="cg-node-emb" cx="186" cy="216" r="3.5"></circle>
+              <circle class="cg-node-emb" cx="300" cy="226" r="3.5"></circle>
+              <circle class="cg-node-emb" cx="402" cy="236" r="3.5"></circle>
+              <circle class="cg-node-emb" cx="496" cy="276" r="3.5"></circle>
+              <circle class="cg-node-emb" cx="544" cy="288" r="4.5"></circle>
+              <text class="cg-lbl-emb" x="556" y="294">Embryophyta</text>
+              <text class="cg-lbl-muted" x="702" y="293">Q192154 · taxid:3193</text>
+              <line class="cg-emb" x1="556" y1="304" x2="972" y2="304" style="stroke-width:1;opacity:0.45;"></line>
+              <text class="cg-lbl-muted" x="556" y="324">Bryophytes (mosses · liverworts · hornworts)</text>
+              <text class="cg-lbl-muted" x="556" y="342">Lycophytes · Ferns · Gymnosperms (up to 24.4 Gb)</text>
+              <text class="cg-lbl-muted" x="556" y="360">Basal angiosperms &amp; magnoliids · Monocots</text>
+              <text class="cg-lbl-muted" x="556" y="378">Eudicots (Poaceae, Fabaceae, Rosaceae, Solanaceae…)</text>
+            </svg>
+            <p class="cladogram-note">Schematic display topology aligned with <code>OpenLifeAtlas/tree.json</code> (branch lengths are not to scale). Open <button type="button" class="highlight-action" style="margin:0;" data-open-view="tree">Clade tree</button> for live clade, order, and major family rollups.</p>
+          </div>
+
+          <div class="haeckel-grid">
+            <div class="prose">
+              <p>
+                <strong>Two-hundred-fold genome size span in RefSeq alone.</strong> The 211 NCBI RefSeq Embryophyta assemblies span <strong>305.4 Gb</strong> combined — from <em>Arabidopsis thaliana</em> (<strong>119.2 Mb</strong>) to hexaploid bread wheat <em>Triticum aestivum</em> (<strong>14.6 Gb</strong>) and Chinese pine <em>Pinus tabuliformis</em> (<strong>24.4 Gb</strong>).
+              </p>
+              <p>
+                <strong>Tier A storage discipline.</strong> Rather than bundling 305 Gb of DNA or 10.5M protein rows into GitHub Pages, OpenPlants ships full annotation rollups and histograms for all 211 RefSeqs, full local searchable gene/protein tables for the <strong>18 RefSeq <code>RefPlantGenomes</code></strong>, and packages all 211 gene/protein tables + SHA-256 digests into one single Zenodo release archive.
+              </p>
+              <p>
+                <strong>Tier 2 immunity bridges.</strong> Every RefSeq proteome carries an automated product-description screen flagging candidate immune/NLR loci as navigation hints to <strong>OpenPlantNLR</strong> (prioritizing experimentally validated NLRs meeting RefPlantNLR criteria). Keyword screens are explicitly distinguished from experimentally validated NLR assignments.
+              </p>
+            </div>
+
+            <div class="haeckel-plates">
+              <figure class="plate-figure">
+                <div class="plate-frame">
+                  <img class="plate-img" src="./assets/images/haeckel_filicinae.jpg" width="795" height="1100" alt="Ernst Haeckel Kunstformen der Natur plate showing Filicinae staghorn ferns">
+                </div>
+                <figcaption class="plate-caption">
+                  Plate V. <em>Filicinae</em> (ferns — <em>Platycerium</em>). Ernst Haeckel, <em>Kunstformen der Natur</em> (1904), public domain (<a href="https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+                </figcaption>
+              </figure>
+
+              <figure class="plate-figure">
+                <div class="plate-frame">
+                  <img class="plate-img" src="./assets/images/haeckel_coniferae.jpg" width="785" height="1100" alt="Ernst Haeckel Kunstformen der Natur plate showing Coniferae cones, twigs, and Ginkgo biloba leaf">
+                </div>
+                <figcaption class="plate-caption">
+                  Plate VI. <em>Coniferae</em> — cones, cypresses, juniper, and <em>Ginkgo biloba</em> (Fig. 9). Ernst Haeckel, <em>Kunstformen der Natur</em> (1904), public domain (<a href="https://commons.wikimedia.org/wiki/File:Haeckel_Coniferae.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-label="Land plant clade groups">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Seven land plant clades, sharded for speed</h2>
+            <p class="section-intro">Select any clade group to jump directly into <strong>Genomes → All Listed Genomes</strong> and lazy-load only that clade’s JSON shard.</p>
+          </div>
+
+          <div class="phyla-grid" id="clades-grid"></div>
+
+          <div class="field-strip field-strip--2">
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img" src="./assets/images/haeckel_muscinae.jpg" width="786" height="1100" alt="Ernst Haeckel Kunstformen der Natur plate showing Muscinae mosses and sporophyte capsules">
+              </div>
+              <figcaption class="plate-caption">
+                Plate VII. <em>Muscinae</em> (mosses, Bryophyta) — gametophytes and spore capsules. Ernst Haeckel, <em>Kunstformen der Natur</em> (1904), public domain (<a href="https://commons.wikimedia.org/wiki/File:Haeckel_Muscinae.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img" src="./assets/images/haeckel_hepaticae.jpg" width="785" height="1100" alt="Ernst Haeckel Kunstformen der Natur plate showing Hepaticae liverworts including Marchantia">
+              </div>
+              <figcaption class="plate-caption">
+                Plate VIII. <em>Hepaticae</em> (liverworts, Marchantiophyta) — including <em>Marchantia</em> (center bottom). Ernst Haeckel, <em>Kunstformen der Natur</em> (1904), public domain (<a href="https://commons.wikimedia.org/wiki/File:Haeckel_Hepaticae.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--ink" aria-label="Ecosystem bridges and living-evidence model">
+        <div class="container ink-grid">
+          <div>
+            <h2 class="section-title" style="margin-bottom:16px;">Open, federated, two-pillar evidence</h2>
+            <div class="prose">
+              <p>
+                OpenPlants serves as the Tier 1 Embryophyta portal inside <strong>OpenLifeAtlas</strong>, reusing the <strong>Specimen</strong> architecture from <a href="https://openlifeatlas.github.io/openoomycetes/" target="_blank" rel="noopener noreferrer">OpenOomycetes</a> and <code>OpenFungi</code>. It adopts a strict <strong>two-pillar living-evidence model</strong>: curated gold-standard reference genomes (<code>RefPlantGenomes</code>) plus peer-reviewed literature (<code>PlantGenomeIndex</code>) grounded in PubPlant — with <strong>no preprint radar</strong>.
+              </p>
+              <p>
+                Outgoing Tier 2 bridges connect plant immunity loci to <strong>OpenPlantNLR</strong> and host–pathogen pairs to <strong>OpenOomycetes</strong>, <strong>OpenFungi</strong>, and <strong>OpenEffectors</strong>. Full sequence/annotation archives cover strictly <strong>NCBI RefSeq only</strong> (<code>GCF_</code>); non-NCBI PubPlant entries remain explicitly <code>metadata-only</code>.
+              </p>
+            </div>
+            <div class="hero-actions" style="margin-top:26px;margin-bottom:0;">
+              <button type="button" class="btn btn--invert" data-open-view="genomes">Open Genomes atlas</button>
+              <a class="btn btn--invert-outline" href="./manifest.json" target="_blank" rel="noopener">Inspect manifest.json</a>
+            </div>
+          </div>
+
+          <div class="pillar-list">
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-jump="ref">RefPlantGenomes</button>
+                <span class="pillar-row-desc">22 gold-standard land plant species (18 RefSeq local Tier A + 4 metadata-only)</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-ref">—</span>
+            </div>
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-jump="all">All Listed Genomes</button>
+                <span class="pillar-row-desc">Sharded NCBI + PubPlant-only Embryophyta catalog (<code>.tsv.gz</code> download)</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-all">—</span>
+            </div>
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-open-view="genes">RefSeq-211 Genes</button>
+                <span class="pillar-row-desc">Rollups for all 211 RefSeqs + local searchable tables for 18 RefSeq core spp.</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-genes">—</span>
+            </div>
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-open-view="proteins">RefSeq-211 Proteins</button>
+                <span class="pillar-row-desc">SHA-256 checksums, isoform flags, BUSCO badges &amp; Zenodo release archive</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-proteins">—</span>
+            </div>
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-open-view="lit">PlantGenomeIndex</button>
+                <span class="pillar-row-desc">Peer-reviewed PubPlant DOIs across 2000–2026 (no preprints)</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-lit">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" style="padding-block:28px 36px;" aria-label="Image provenance and credits">
+        <div class="container">
+          <h3 style="font-family:var(--font-body);font-size:0.86rem;font-weight:600;color:var(--color-ink);margin-bottom:4px;">Public-domain botanical plate credits</h3>
+          <p style="font-size:0.8rem;color:var(--color-muted);">All historical plates are stored locally from Wikimedia Commons under public-domain dedications (<a href="./assets/images/CREDITS.json" target="_blank" rel="noopener">CREDITS.json</a>). PubPlant citation: Schwacke et al. (2025), <a href="https://doi.org/10.3389/fpls.2025.1603547" target="_blank" rel="noopener noreferrer">DOI:10.3389/fpls.2025.1603547</a>.</p>
+          <ul class="credits-list" id="credits-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: GENOMES
+         =================================================================== -->
+    <div id="view-genomes" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-genomes" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">Embryophyta genomes</h1>
+          <p class="workspace-sub">Reconciled catalog across <code>RefPlantGenomes</code> (22), NCBI <code>RefSeq (211)</code>, <code>PubPlant Angiosperms &amp; Land Plants</code>, and lazy-loaded shards covering all 10,733 listed records (NCBI + External metadata-only).</p>
+        </div>
+        <div class="subview-toggle" role="group" aria-label="Genome dataset view">
+          <button type="button" class="subview-btn" id="sub-ref" aria-pressed="true">
+            <span>RefPlantGenomes</span>
+            <span class="nav-count" id="count-sub-ref">—</span>
+          </button>
+          <button type="button" class="subview-btn" id="sub-refseq" aria-pressed="false">
+            <span>RefSeq (211)</span>
+            <span class="nav-count" id="count-sub-refseq">—</span>
+          </button>
+          <button type="button" class="subview-btn" id="sub-pubplant" aria-pressed="false">
+            <span>PubPlant</span>
+            <span class="nav-count" id="count-sub-pubplant">—</span>
+          </button>
+          <button type="button" class="subview-btn" id="sub-all" aria-pressed="false">
+            <span>All Listed</span>
+            <span class="nav-count" id="count-sub-all">—</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="search-section" aria-label="Search genomes">
+        <div class="search-row">
+          <label class="sr-only" for="global-search">Search species, family, order, accession, BioProject, DOI, or taxid</label>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M13.5 13.5L17.2 17.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input id="global-search" class="search-input" type="search" placeholder="Search species, family, order, GCA_/GCF_, BioProject, DOI, taxid..." autocomplete="off" spellcheck="false">
+            <button type="button" id="search-clear" class="search-clear" hidden>Clear</button>
+            <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <button type="button" id="reset-filters" class="btn btn--secondary btn--sm" hidden>Reset filters</button>
+          <a class="btn btn--secondary btn--sm" href="./data/openplants_catalog.tsv.gz" download="openplants_catalog.tsv.gz">Full TSV (.gz)</a>
+        </div>
+        <div class="quick-examples">
+          <span>Try:</span>
+          <button type="button" class="example-chip italic" data-query="Arabidopsis thaliana">Arabidopsis thaliana</button>
+          <button type="button" class="example-chip italic" data-query="Triticum aestivum">Triticum aestivum</button>
+          <button type="button" class="example-chip italic" data-query="Pinus tabuliformis">Pinus tabuliformis</button>
+          <button type="button" class="example-chip" data-query="Poaceae">Poaceae</button>
+          <button type="button" class="example-chip" data-query="Solanum">Solanum</button>
+        </div>
+        <p class="active-param-banner" id="active-param-banner" hidden></p>
+      </section>
+
+      <div class="shard-bar" id="shard-bar" hidden>
+        <div id="shard-status">Select a clade shard to lazy-load all NCBI + PubPlant-only records for that group.</div>
+        <div class="shard-bar-actions">
+          <label class="select-wrap" for="shard-select">
+            <span>Shard</span>
+            <select id="shard-select" class="filter-select"></select>
+          </label>
+          <button type="button" class="btn btn--secondary btn--sm" id="load-shard-btn">Load shard</button>
+          <button type="button" class="btn btn--primary btn--sm" id="load-all-shards-btn">Load all shards (4.1 MB)</button>
+        </div>
+      </div>
+
+      <div class="filter-toolbar" aria-label="Facet filters">
+        <div class="filter-group" id="clade-filters"></div>
+        <div class="filter-right">
+          <label class="select-wrap" for="level-filter" id="level-filter-wrap">
+            <span>Level</span>
+            <select id="level-filter" class="filter-select">
+              <option value="all">All levels</option>
+              <option value="Complete Genome">Complete Genome</option>
+              <option value="Chromosome">Chromosome</option>
+              <option value="Scaffold">Scaffold</option>
+              <option value="Contig">Contig</option>
+              <option value="external">External (no NCBI level)</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="repo-filter" id="repo-filter-wrap">
+            <span>Repository</span>
+            <select id="repo-filter" class="filter-select">
+              <option value="all">All repositories</option>
+              <option value="NCBI RefSeq">NCBI RefSeq</option>
+              <option value="NCBI GenBank">NCBI GenBank</option>
+              <option value="NGDC / GWH (CNCB)">NGDC / GWH (CNCB)</option>
+              <option value="Sol Genomics">Sol Genomics</option>
+              <option value="External">All External (PubPlant-only)</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="pp-filter" id="pp-filter-wrap">
+            <span>PubPlant</span>
+            <select id="pp-filter" class="filter-select">
+              <option value="all">All statuses</option>
+              <option value="PubPlant + NCBI matched">Matched (PubPlant + NCBI)</option>
+              <option value="NCBI-only">NCBI-only</option>
+              <option value="PubPlant-only (non-NCBI, metadata-only)">PubPlant-only (metadata-only)</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="sort-select">
+            <span>Sort</span>
+            <select id="sort-select" class="filter-select">
+              <option value="default">Default order</option>
+              <option value="size_desc">Largest (Mb)</option>
+              <option value="size_asc">Smallest (Mb)</option>
+              <option value="n50_desc">Highest N50</option>
+              <option value="date_desc">Newest release</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <section id="panel-ref">
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2>Validated reference core (<code>RefPlantGenomes</code>)</h2>
+            <p class="panel-desc" id="ref-summary">22 curated land plant anchors spanning all 7 clade groups — 18 RefSeq assemblies power local <code>Genes</code>/<code>Proteins</code> Tier A shards; 4 GenBank anchors are marked <code>metadata-only (non-RefSeq)</code>.</p>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="jump-refseq-btn">View all 211 RefSeqs</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Species</th>
+                <th scope="col">Clade / Family</th>
+                <th scope="col">Accession &amp; scope</th>
+                <th scope="col" class="num">Size</th>
+                <th scope="col">Genes / Proteins</th>
+                <th scope="col">BUSCO / QC</th>
+                <th scope="col">Bridges</th>
+              </tr>
+            </thead>
+            <tbody id="ref-tbody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="ref-empty" hidden>No reference genomes match the current search and filters.</p>
+      </section>
+
+      <section id="panel-catalog" hidden>
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2 id="catalog-heading">Genome catalog</h2>
+            <p class="panel-desc" id="catalog-summary">—</p>
+          </div>
+          <div class="panel-actions">
+            <label class="select-wrap" for="page-size-select">
+              <span>Per page</span>
+              <select id="page-size-select" class="filter-select">
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="250">250</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn--secondary btn--sm" id="export-tsv-btn">Download filtered TSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Species / Organism</th>
+                <th scope="col">Clade / Family</th>
+                <th scope="col">Accession / Repository</th>
+                <th scope="col" class="num">Size / N50 / GC%</th>
+                <th scope="col">Level &amp; Scope</th>
+                <th scope="col">PubPlant / DOI</th>
+                <th scope="col">Released</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="catalog-pagination" hidden>
+          <span id="pagination-info"></span>
+          <div class="pagination-btns">
+            <button type="button" class="btn btn--secondary btn--sm" id="page-prev">Previous</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="page-next">Next</button>
+          </div>
+        </div>
+        <p class="empty-state" id="catalog-empty" hidden>No genomes match the current search and filters.</p>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 3: GENES (Tier A: 211 rollups + 18 local searchable tables)
+         =================================================================== -->
+    <div id="view-genes" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-genes" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">RefSeq genes</h1>
+          <p class="workspace-sub">Per-assembly gene-count &amp; biotype rollups for <strong>all 211 NCBI RefSeq Embryophyta assemblies</strong>, plus local searchable gene tables for the <strong>18 RefSeq <code>RefPlantGenomes</code></strong> (Tier A GitHub Pages design). Full 211-assembly tables are packaged locally as a single Zenodo <code>.zip</code> archive.</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="genes-export-tsv-btn">Download local table TSV</button>
+        </div>
+      </div>
+
+      <p class="tier-a-note">
+        <strong>Tier A hosting boundary:</strong> Badges distinguish <span class="badge badge-local">Local Tier A</span> (18 RefSeq <code>RefPlantGenomes</code> searchable right in the browser) from <span class="badge badge-hosted">NCBI / Zenodo</span> (all other 193 RefSeqs carry summary stats, histograms, and direct NCBI Gene/RefSeq FTP links; full tables ship in <code>openplants-refseq-211-genes-proteins-2026.12.zip</code>, 1.07 GB).
+      </p>
+
+      <section class="rollup-section" aria-label="RefSeq-211 gene rollups">
+        <div class="hist-grid" id="genes-hist-grid"></div>
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2>All 211 RefSeq assemblies — gene rollups</h2>
+            <p class="panel-desc" id="genes-rollup-summary">—</p>
+          </div>
+          <label class="select-wrap" for="genes-rollup-filter">
+            <span>Filter</span>
+            <select id="genes-rollup-filter" class="filter-select">
+              <option value="all">All 211 RefSeqs</option>
+              <option value="local">Local Tier A only (18)</option>
+              <option value="hosted">NCBI / Zenodo only (193)</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap" style="max-height:360px;overflow:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Assembly &amp; Species</th>
+                <th scope="col">Clade / Family</th>
+                <th scope="col" class="num">Total genes</th>
+                <th scope="col" class="num">Protein-coding</th>
+                <th scope="col" class="num">With GO</th>
+                <th scope="col" class="num">NLR screen*</th>
+                <th scope="col">Hosting</th>
+              </tr>
+            </thead>
+            <tbody id="genes-rollup-tbody"></tbody>
+          </table>
+        </div>
+        <p style="margin-top:6px;font-size:0.75rem;color:var(--color-muted);">*Heuristic product-description keyword screen for <code>OpenPlantNLR</code> bridge hints — not RefPlantNLR-validated assignments.</p>
+      </section>
+
+      <section aria-label="Search local Tier A gene table">
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2>Search local Tier A gene table (18 RefSeq core species)</h2>
+            <p class="panel-desc" id="genes-summary">Select one of the 18 locally hosted RefSeq assemblies below.</p>
+          </div>
+          <label class="select-wrap" for="genes-asm-select">
+            <span>Assembly</span>
+            <select id="genes-asm-select" class="filter-select"></select>
+          </label>
+        </div>
+        <div class="search-row" style="margin-bottom:12px;">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M13.5 13.5L17.2 17.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input id="genes-search" class="search-input" type="search" placeholder="Search GeneID, locus tag, symbol, product, chromosome, XP_..." autocomplete="off" spellcheck="false">
+            <button type="button" id="genes-search-clear" class="search-clear" hidden>Clear</button>
+          </div>
+          <label class="select-wrap" for="genes-biotype-filter">
+            <span>Biotype</span>
+            <select id="genes-biotype-filter" class="filter-select"><option value="all">All biotypes</option></select>
+          </label>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="genes-toggle-nlr">
+            <span>NLR screen only</span>
+          </label>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="genes-toggle-go">
+            <span>GO annotated</span>
+          </label>
+        </div>
+        <div id="genes-status" class="status-banner" hidden></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">GeneID / Locus</th>
+                <th scope="col">Symbol</th>
+                <th scope="col">Product description</th>
+                <th scope="col">Biotype</th>
+                <th scope="col">Chrom : Coordinates</th>
+                <th scope="col" class="num">Length / Isoforms</th>
+                <th scope="col">Links</th>
+              </tr>
+            </thead>
+            <tbody id="genes-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="genes-pagination" hidden>
+          <span id="genes-pagination-info"></span>
+          <div class="pagination-btns">
+            <button type="button" class="btn btn--secondary btn--sm" id="genes-page-prev">Previous</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="genes-page-next">Next</button>
+          </div>
+        </div>
+        <p class="empty-state" id="genes-empty" hidden>No genes match the current filters.</p>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 4: PROTEINS (Tier A: 211 rollups + 18 local searchable tables)
+         =================================================================== -->
+    <div id="view-proteins" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-proteins" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">RefSeq proteins</h1>
+          <p class="workspace-sub">Proteome size, isoform, BUSCO, and amino-acid length rollups for <strong>all 211 NCBI RefSeq Embryophyta assemblies</strong>, plus local searchable SHA-256 protein tables for the <strong>18 RefSeq <code>RefPlantGenomes</code></strong>.</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="proteins-export-tsv-btn">Download local table TSV</button>
+        </div>
+      </div>
+
+      <p class="tier-a-note">
+        <strong>BUSCO transparency:</strong> <strong>208 / 211</strong> assemblies display NCBI RefSeq EGAP pre-computed BUSCO scores (mixed lineages &amp; BUSCO versions shown per row). The <strong>3</strong> assemblies lacking NCBI BUSCO (<em>A. thaliana</em>, <em>B. rapa</em>, <em>C. cardunculus</em>) are explicitly marked <strong>Not reported by NCBI</strong> and carry supplementary local <code>compleasm protein</code> (longest-isoform, <code>embryophyta_odb10</code>) scores.
+      </p>
+
+      <section class="rollup-section" aria-label="RefSeq-211 proteome rollups">
+        <div class="hist-grid" id="proteins-hist-grid"></div>
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2>All 211 RefSeq assemblies — proteome &amp; BUSCO rollups</h2>
+            <p class="panel-desc" id="proteins-rollup-summary">—</p>
+          </div>
+          <label class="select-wrap" for="proteins-rollup-filter">
+            <span>Filter</span>
+            <select id="proteins-rollup-filter" class="filter-select">
+              <option value="all">All 211 RefSeqs</option>
+              <option value="local">Local Tier A only (18)</option>
+              <option value="hosted">NCBI / Zenodo only (193)</option>
+              <option value="unreported">Not reported by NCBI (3)</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap" style="max-height:360px;overflow:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Assembly &amp; Species</th>
+                <th scope="col" class="num">Proteins / Isoforms+</th>
+                <th scope="col" class="num">Mean aa</th>
+                <th scope="col" class="num">NLR screen*</th>
+                <th scope="col">BUSCO (Lineage &amp; Source)</th>
+                <th scope="col">Hosting</th>
+              </tr>
+            </thead>
+            <tbody id="proteins-rollup-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-label="Search local Tier A protein table">
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2>Search local Tier A protein table (18 RefSeq core species)</h2>
+            <p class="panel-desc" id="proteins-summary">Select one of the 18 locally hosted RefSeq assemblies below.</p>
+          </div>
+          <label class="select-wrap" for="proteins-asm-select">
+            <span>Assembly</span>
+            <select id="proteins-asm-select" class="filter-select"></select>
+          </label>
+        </div>
+        <div class="search-row" style="margin-bottom:12px;">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M13.5 13.5L17.2 17.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input id="proteins-search" class="search-input" type="search" placeholder="Search XP_/NP_, SHA-256 prefix, locus tag, GeneID, or product..." autocomplete="off" spellcheck="false">
+            <button type="button" id="proteins-search-clear" class="search-clear" hidden>Clear</button>
+          </div>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="proteins-toggle-longest">
+            <span>Longest isoform only</span>
+          </label>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="proteins-toggle-nlr">
+            <span>NLR screen only</span>
+          </label>
+        </div>
+        <p class="active-param-banner" id="proteins-param-banner" hidden></p>
+        <div id="proteins-status" class="status-banner" hidden></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Protein accession</th>
+                <th scope="col">Gene / Locus</th>
+                <th scope="col">Product description</th>
+                <th scope="col" class="num">Length / MW</th>
+                <th scope="col">Isoform / Flags</th>
+                <th scope="col">SHA-256</th>
+              </tr>
+            </thead>
+            <tbody id="proteins-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="proteins-pagination" hidden>
+          <span id="proteins-pagination-info"></span>
+          <div class="pagination-btns">
+            <button type="button" class="btn btn--secondary btn--sm" id="proteins-page-prev">Previous</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="proteins-page-next">Next</button>
+          </div>
+        </div>
+        <p class="empty-state" id="proteins-empty" hidden>No proteins match the current filters.</p>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 5: LITERATURE (PlantGenomeIndex — NO Preprint Radar)
+         =================================================================== -->
+    <div id="view-lit" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-lit" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">Living literature index (<code>PlantGenomeIndex</code>)</h1>
+          <p class="workspace-sub" id="lit-subtitle">Peer-reviewed plant genome and pangenome publications seeded from PubPlant (<code>plabipd.de</code>, updated Dec 18, 2026) and reconciled with NCBI Datasets. No preprint radar.</p>
+        </div>
+      </div>
+
+      <div class="search-row" style="margin-bottom:14px;">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M13.5 13.5L17.2 17.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <input id="lit-search" class="search-input" type="search" placeholder="Search title, species, family, DOI, journal, or accession..." autocomplete="off" spellcheck="false">
+          <button type="button" id="lit-search-clear" class="search-clear" hidden>Clear</button>
+        </div>
+        <label class="select-wrap" for="lit-clade-filter">
+          <span>Clade</span>
+          <select id="lit-clade-filter" class="filter-select"><option value="all">All clades</option></select>
+        </label>
+        <label class="select-wrap" for="lit-match-filter">
+          <span>Match</span>
+          <select id="lit-match-filter" class="filter-select">
+            <option value="all">All match statuses</option>
+            <option value="PubPlant + NCBI matched">PubPlant + NCBI matched</option>
+            <option value="Mixed (NCBI + External)">Mixed (NCBI + External)</option>
+            <option value="PubPlant-only (non-NCBI, metadata-only)">PubPlant-only (metadata-only)</option>
+          </select>
+        </label>
+        <label class="select-wrap" for="lit-sort">
+          <span>Sort</span>
+          <select id="lit-sort" class="filter-select">
+            <option value="year_desc">Newest year</option>
+            <option value="year_asc">Oldest year</option>
+            <option value="family_asc">Family A–Z</option>
+            <option value="clade_asc">Clade A–Z</option>
+            <option value="repo_asc">Repository A–Z</option>
+            <option value="match_asc">Match status</option>
+            <option value="species_desc">Most species</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="panel-desc" id="lit-summary" style="margin-bottom:12px;">—</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Title &amp; Authors</th>
+              <th scope="col">Species / Family</th>
+              <th scope="col">Clade</th>
+              <th scope="col">Repository / Match</th>
+              <th scope="col">DOI / Accessions</th>
+            </tr>
+          </thead>
+          <tbody id="lit-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-bar" id="lit-pagination" hidden>
+        <span id="lit-pagination-info"></span>
+        <div class="pagination-btns">
+          <button type="button" class="btn btn--secondary btn--sm" id="lit-page-prev">Previous</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="lit-page-next">Next</button>
+        </div>
+      </div>
+      <p class="empty-state" id="lit-empty" hidden>No publications match the current filters.</p>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 6: CLADE TREE & FAMILY COVERAGE
+         =================================================================== -->
+    <div id="view-tree" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-tree" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">Embryophyta clade tree</h1>
+          <p class="workspace-sub">Aligned with OpenLifeAtlas (<code>Archaeplastida → Viridiplantae → Streptophyta → Embryophyta</code>). Expand clade groups to inspect orders and families, or click any node to filter <strong>Genomes</strong>.</p>
+        </div>
+        <div class="tree-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="tree-expand-all">Expand all</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="tree-collapse-all">Clades only</button>
+        </div>
+      </div>
+
+      <section style="margin-bottom:32px;" aria-label="Major plant family coverage">
+        <h2 style="font-size:1.35rem;margin-bottom:6px;">Major family coverage (PubPlant + NCBI)</h2>
+        <p class="panel-desc">Click any family card to jump into matching genomes.</p>
+        <div class="fam-grid" id="major-families-grid"></div>
+      </section>
+
+      <div class="tree-surface" id="clade-tree" role="tree" aria-label="Embryophyta clade hierarchy"></div>
+
+      <section style="margin-top:28px;" aria-label="Excluded primary algae outgroups">
+        <h2 style="font-size:1.2rem;margin-bottom:6px;">Excluded primary algae outgroups (kept separate from Embryophyta)</h2>
+        <p class="panel-desc" style="margin-bottom:10px;">176 species from PubPlant’s non-flowering cladogram sit outside <code>Embryophyta</code> (<code>taxid 3193</code>) and are excluded from core land plant counts (<a href="./data/pubplant_outgroups.tsv.gz" download="pubplant_outgroups.tsv.gz">pubplant_outgroups.tsv.gz</a>).</p>
+        <div class="compare-wrap">
+          <table class="compare-table" id="outgroups-table">
+            <thead>
+              <tr>
+                <th scope="col">Algal division / lineage</th>
+                <th scope="col" class="num">PubPlant species</th>
+              </tr>
+            </thead>
+            <tbody id="outgroups-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span><strong>OpenPlants</strong></span>
+        <span>Manifest <code id="footer-schema">v1.0.0</code></span>
+        <span>Release <code id="footer-version">2026.12</code></span>
+        <span>Updated <code id="footer-updated">—</code></span>
+        <span>Data CC-BY-4.0 / Code MIT</span>
+      </div>
+      <div class="footer-links">
+        <a href="./manifest.json" target="_blank" rel="noopener">Manifest JSON</a>
+        <a href="./data/portal_index.json" target="_blank" rel="noopener">Portal Index JSON</a>
+        <a href="./data/openplants_catalog.tsv.gz" download="openplants_catalog.tsv.gz">Full Catalog TSV (.gz)</a>
+        <a href="./data/pubplant_outgroups.tsv.gz" download="pubplant_outgroups.tsv.gz">Outgroups TSV (.gz)</a>
+        <a href="https://github.com/OpenLifeAtlas" target="_blank" rel="noopener noreferrer">OpenLifeAtlas</a>
+        <a href="https://openlifeatlas.github.io/openoomycetes/" target="_blank" rel="noopener noreferrer">OpenOomycetes</a>
+        <a href="https://www.plabipd.de/pubplant_main.html" target="_blank" rel="noopener noreferrer">PubPlant</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker" id="drawer-kicker"></p>
+        <h2 class="drawer-title" id="drawer-title"></h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close detail panel">Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
